@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For My Loloves💐</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f0ed;
+      color: #3e2f2f;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      color: #6b1d1d;
+      margin-bottom: 10px;
+    }
+
+    .message {
+      margin-bottom: 30px;
+      font-size: 1.1em;
+    }
+
+    .bouquet {
+      position: relative;
+      width: 420px;
+      height: 500px;
+      margin: 0 auto 20px;
+    }
+
+    /* Make bouquet responsive */
+    @media (max-width: 480px) {
+      .bouquet {
+        width: 100%;
+        height: auto;
+        max-width: 320px;
+      }
+      .flower {
+        transform: translate(-50%, -50%) scale(0.8);
+      }
+      .heart-single {
+        font-size: 2.2rem;
+      }
+    }
+
+    /* --- Flower --- */
+    .flower {
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .flower.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .petal {
+      width: 28px;
+      height: 60px;
+      background: radial-gradient(circle at 50% 20%, #ffcccb, #e91e63);
+      border-radius: 50%;
+      position: absolute;
+      top: 15px;
+      left: 30px;
+      transform-origin: center bottom;
+    }
+    .petal:nth-child(1) { transform: rotate(0deg) translateY(-25px); }
+    .petal:nth-child(2) { transform: rotate(45deg) translateY(-25px); }
+    .petal:nth-child(3) { transform: rotate(90deg) translateY(-25px); }
+    .petal:nth-child(4) { transform: rotate(135deg) translateY(-25px); }
+    .petal:nth-child(5) { transform: rotate(180deg) translateY(-25px); }
+    .petal:nth-child(6) { transform: rotate(225deg) translateY(-25px); }
+    .petal:nth-child(7) { transform: rotate(270deg) translateY(-25px); }
+    .petal:nth-child(8) { transform: rotate(315deg) translateY(-25px); }
+
+    .center {
+      width: 24px;
+      height: 24px;
+      background: gold;
+      border-radius: 50%;
+      position: absolute;
+      top: 33px;
+      left: 33px;
+      box-shadow: 0 0 6px rgba(0,0,0,0.2);
+    }
+
+    /* --- One big stem --- */
+    .main-stem {
+      position: absolute;
+      width: 10px;
+      height: 250px;
+      background: #2e7d32;
+      border-radius: 5px;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    .main-stem.show {
+      opacity: 1;
+    }
+
+    .leaf {
+      width: 40px;
+      height: 22px;
+      background: linear-gradient(90deg, #4caf50, #2e7d32);
+      border-radius: 50%;
+      position: absolute;
+    }
+    .leaf.left {
+      left: -38px;
+      top: 60px;
+      transform: rotate(-40deg);
+    }
+    .leaf.right {
+      right: -38px;
+      top: 120px;
+      transform: rotate(40deg);
+    }
+
+    /* --- Single Heart --- */
+    .heart-single {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 3rem;
+      color: #d81b60;
+      opacity: 0;
+      transition: opacity 1s ease;
+      animation: pulse 1.2s infinite;
+    }
+    .heart-single.show {
+      opacity: 1;
+    }
+
+    /* --- Letter --- */
+    .letter {
+      display: none;
+      margin-top: 30px;
+      background: #fdf2f2;
+      padding: 20px;
+      border-radius: 12px;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.3); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>For My Loloves ❤️</h1>
+
+    <div class="bouquet">
+      <!-- Flowers -->
+      <div class="flower" id="f1" style="top: 120px; left: 200px;"></div>
+      <div class="flower" id="f2" style="top: 180px; left: 140px;"></div>
+      <div class="flower" id="f3" style="top: 180px; left: 260px;"></div>
+      <div class="flower" id="f4" style="top: 240px; left: 100px;"></div>
+      <div class="flower" id="f5" style="top: 240px; left: 300px;"></div>
+      <div class="flower" id="f6" style="top: 300px; left: 160px;"></div>
+      <div class="flower" id="f7" style="top: 300px; left: 240px;"></div>
+
+      <!-- One stem -->
+      <div class="main-stem" id="stem">
+        <div class="leaf left"></div>
+        <div class="leaf right"></div>
+      </div>
+
+      <!-- Single Heart -->
+      <div class="heart-single" id="heart">❤️</div>
+    </div>
+
+    <div class="letter" id="letter">
+      <h2>💌 Happy Monthsary, Mahal! 🌍❤️</h2>
+      <p>
+        Kahit magkalayo tayo, ramdam ko araw-araw ang presensya mo at dapat hindi yun magbabago. 
+        Totoo ngang mahirap ang LDR—walang yakap, walang hawak-kamay, walang simpleng date—pero 
+        pinapatunayan nating hindi distansya ang sukatan sa pagmamahalan natin.
+      </p>
+      <p>
+        Bawat chat, tawag, at simpleng “good morning” mula sayo ay sapat na at sasapat na. 
+        Kahit ilang kilometro ang pagitan natin, mas lalo kong nararamdaman kung gaano kita kamahal 
+        at kung gaano ako kaswerte sayo.
+      </p>
+      <p>
+        Miss na miss na kita, at sobrang excited na akong makasama ka ulit sa personal. 🤍<br>
+        Happy Monthsary, my love. Ikaw at ako, kahit gaano pa kalayo, lagi at palaging tayo. MAHAL KITA ARAW-ARAW!💕
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Generate petals for all flowers
+    ['f1','f2','f3','f4','f5','f6','f7'].forEach(id => {
+      const flower = document.getElementById(id);
+      for (let i = 0; i < 8; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'petal';
+        flower.appendChild(petal);
+      }
+      const center = document.createElement('div');
+      center.className = 'center';
+      flower.appendChild(center);
+    });
+
+    window.onload = () => {
+      const flowers = ['f1','f2','f3','f4','f5','f6','f7'];
+      flowers.forEach((id, i) => {
+        setTimeout(() => {
+          document.getElementById(id).classList.add('show');
+        }, i * 500);
+      });
+      setTimeout(() => {
+        document.getElementById('stem').classList.add('show');
+      }, flowers.length * 500 + 500);
+      setTimeout(() => {
+        document.getElementById('heart').classList.add('show');
+      }, flowers.length * 500 + 1200);
+      setTimeout(() => {
+        document.getElementById('letter').style.display = 'block';
+      }, flowers.length * 500 + 2200);
+    };
+  </script>
+</body>
+</html>
